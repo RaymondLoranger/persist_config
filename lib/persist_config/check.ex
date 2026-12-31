@@ -15,7 +15,7 @@ defmodule PersistConfig.Check do
   # - `config/runtime.exs` overrides `config/config.exs`
   # - etc.
 
-  # To run => mix run -e 'PersistConfigCheck.check_env()'
+  # To run => mix run -e 'PersistConfig.Check.check_env()'
   @spec check_env :: :ok
   def check_env do
     puts("\n`config/persist_dummy_test{1,2}.exs` loaded at compile-time...")
@@ -34,7 +34,7 @@ defmodule PersistConfig.Check do
     get_env(:pi) |> check(":pi (should be 3.14159265)")
   end
 
-  # To run => mix run -e 'PersistConfigCheck.check_all_env()'
+  # To run => mix run -e 'PersistConfig.Check.check_all_env()'
   @spec check_all_env :: :ok
   def check_all_env do
     puts("\nCompile-time all env of :persist_config...")

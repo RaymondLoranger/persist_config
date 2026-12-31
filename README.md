@@ -137,7 +137,7 @@ use PersistConfig, app: :my_app
 
 #### Example 3
 
-You can use macro `get_env/2` to retrieve configuration values at runtime
+You can use the macro `get_env/2` to retrieve configuration values at runtime
 from either `config/config.exs` and friends or `config/runtime.exs`:
 
 ```elixir

@@ -4,15 +4,23 @@ defmodule PersistConfig.MixProject do
   def project do
     [
       app: :persist_config,
-      version: "0.4.60",
-      elixir: "~> 1.11",
+      version: "0.4.61",
+      elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Persist Config",
       source_url: source_url(),
       description: description(),
       package: package(),
       deps: deps(),
+      docs: docs(),
       dialyzer: [plt_add_apps: [:mix]]
+    ]
+  end
+
+  defp docs do
+    [
+      main: "readme",
+      extras: ["README.md"]
     ]
   end
 
@@ -21,9 +29,7 @@ defmodule PersistConfig.MixProject do
   end
 
   defp description do
-    """
-    Persists configurations from given files at compile time.
-    """
+    "Persists configurations from given files at compile time."
   end
 
   defp package do
@@ -47,7 +53,7 @@ defmodule PersistConfig.MixProject do
   defp deps do
     [
       {:dialyxir, "~> 1.0", only: :dev, runtime: false},
-      {:ex_doc, "~> 0.22", only: :dev, runtime: false}
+      {:ex_doc, "~> 0.40", only: :dev, runtime: false}
     ]
   end
 end

@@ -2,41 +2,13 @@ defmodule PersistConfig do
   @moduledoc ~S"""
   Persists the configurations from a list of files _during compilation_.
   Also puts the current application name in a module attribute and provides
-  macros `get_env/2`, `get_app_env/3` and `get_all_env/1` for concise
+  macros `get_env/2`, `get_app_env/3`, and `get_all_env/1` for concise
   configuration value retrieval.
 
   ## Installation
 
-  Add `persist_config` to your list of dependencies in `mix.exs`. Also include
-  the required configuration files in the `package` definition of `mix.exs`:
-
-  ```elixir
-  def project do
-    [
-      app: :your_app,
-      ...
-      deps: deps(),
-      package: package(),
-      ...
-    ]
-  end
-  ...
-  def deps do
-    [
-      {:persist_config, "~> 0.4", runtime: false}
-    ]
-  end
-  ...
-  defp package do
-    [
-      # NOTE: Config files...               ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓ ↓
-      files: ["lib", "mix.exs", "README*", "config/persist*.exs"],
-      maintainers: [...],
-      licenses: [...],
-      links: %{...}
-    ]
-  end
-  ```
+  See the [README](readme.html) for installation instructions and usage
+  examples.
 
   ## Usage
 
@@ -170,6 +142,7 @@ defmodule PersistConfig do
       import unquote(__MODULE__)
 
       Enum.each(files, fn file ->
+        @external_resource file
         Config.Reader.read!(file) |> Application.put_all_env(persistent: true)
       end)
 

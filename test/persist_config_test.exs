@@ -4,9 +4,9 @@ defmodule PersistConfigTest do
 
   # doctest PersistConfig
 
-  alias IO.ANSI
-
   @dummy_test1 get_env(:dummy_test1)
+  @dummy_test2 get_env(:dummy_test2)
+  @pi get_env(:pi)
 
   test "@this_app is the current application" do
     assert @this_app == :persist_config
@@ -14,6 +14,8 @@ defmodule PersistConfigTest do
 
   test "compile-time assignment" do
     assert @dummy_test1 == :dummy_test1
+    assert @dummy_test2 == :dummy_test2
+    assert @pi == 3.14159265
   end
 
   # `use PersistConfig` persists the configurations in `config/persist*.exs`.
@@ -23,19 +25,24 @@ defmodule PersistConfigTest do
     assert get_env(:dummy_test2) == :dummy_test2
   end
 
-  # `mix test` only loads the new configurations in `config/config.exs`.
+  # `mix test` loads the configurations in `config/config.exs`.
   test "config loaded by `mix test`" do
-    label = "#{ANSI.light_magenta()}\nall env of :persist_config#{ANSI.reset()}"
-    syntax_colors = ANSI.syntax_colors()
-
-    get_all_env(@this_app)
-    |> IO.inspect(label: label, syntax_colors: syntax_colors, pretty: true)
-
+    all_env = get_all_env(@this_app)
+    assert all_env[:speed_of_light_in_meters_per_second] == 299_792_458
     assert get_env(:speed_of_light_in_meters_per_second) == 299_792_458
   end
 
   # `runtime.exs` overrides `config/config.exs`.
   test "runtime config overrides build-time config" do
     assert get_env(:pi) == 3.14159265
+  end
+
+  test "get_env/2 and get_app_env/3 return defaults for missing keys" do
+    assert get_env(:nonexistent_key) == nil
+    assert get_env(:nonexistent_key, :fallback) == :fallback
+
+    assert get_app_env(@this_app, :dummy_test1) == :dummy_test1
+    assert get_app_env(@this_app, :nonexistent_key) == nil
+    assert get_app_env(@this_app, :nonexistent_key, :fallback) == :fallback
   end
 end
