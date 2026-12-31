@@ -4,7 +4,7 @@ defmodule PersistConfig.MixProject do
   def project do
     [
       app: :persist_config,
-      version: "0.4.64",
+      version: "0.4.65",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       name: "Persist Config",
