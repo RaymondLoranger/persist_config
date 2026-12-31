@@ -43,9 +43,9 @@ end
 
 `use PersistConfig` supports the following options:
 
-- `:app` - module attribute to hold the current application name,
+- `:app` - Module attribute to hold the current application name,
   defaults to `:app` (accessed via `@app`)
-- `:files` - wildcard paths, defaults to `["config/persist*.exs"]`
+- `:files` - Wildcard paths, defaults to `["config/persist*.exs"]`
 
 Option `:files` selects the files whose configurations will be persisted.
 Each wildcard path is relative to the root. If no matching files are found,
