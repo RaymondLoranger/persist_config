@@ -12,6 +12,7 @@ defmodule PersistConfig do
 
   @doc """
   Persists the configurations from a list of files _during compilation_.
+
   Also puts the current application name in a module attribute.
 
   `use PersistConfig` supports the following options:
